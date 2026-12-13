@@ -12,7 +12,7 @@ docker run --rm -d --name "$name" --user 568:568 --read-only \
   --cap-drop ALL --security-opt no-new-privileges \
   --tmpfs /tmp:uid=568,gid=568 --tmpfs /config:uid=568,gid=568 \
   --tmpfs /data:uid=568,gid=568 --tmpfs /logs:uid=568,gid=568 \
-  --tmpfs /cache:uid=568,gid=568 \
+  --tmpfs /cache:uid=568,gid=568 --tmpfs /media:uid=568,gid=568 \
   -v "$PWD/kubernetes/images/jellyfin/required-plugin-metadata.json:/expected-plugins.json:ro" \
   -e JELLYFIN_REQUIRE_MIGRATION_RECEIPT=false "$image" > /dev/null
 docker exec -i "$name" bash -s -- "$app_version" << 'BASH'
@@ -55,20 +55,27 @@ sqlite3 'file:/data/data/jellyfin.db?mode=ro' 'PRAGMA integrity_check;' | grep -
 /usr/lib/jellyfin-ffmpeg/ffmpeg -hide_banner -loglevel error -i /tmp/source.mp4 -vf scale=160:-2 -c:v libx264 -c:a aac -f hls -hls_time 1 /tmp/stream.m3u8
 /usr/lib/jellyfin-ffmpeg/ffprobe -v error -show_streams -of json /tmp/source.mp4 | jq -e '.streams | length == 2'
 test -s /tmp/stream.m3u8
-mkdir -p /cache/smoke-library
-cp /tmp/source.mp4 '/cache/smoke-library/Playback Check (2026).mp4'
+mkdir -p '/media/Movies/Playback Check (2026)'
+cp /tmp/source.mp4 '/media/Movies/Playback Check (2026)/Playback Check (2026).mp4'
 server=http://127.0.0.1:8096
 session_auth="Authorization: MediaBrowser Client=\"Smoke\", Device=\"CI\", DeviceId=\"smoke\", Version=\"1.0.0\", Token=\"$token\""
 api() { curl -fsS --max-time 15 -H "$session_auth" "$@"; }
 echo 'Creating the isolated playback library'
 api -H 'Content-Type: application/json' --data '{"LibraryOptions":{"EnableRealtimeMonitor":false,"TypeOptions":[{"Type":"Movie","MetadataFetchers":[],"ImageFetchers":[]}]}}' \
-  "$server/Library/VirtualFolders?name=Smoke&collectionType=movies&paths=/cache/smoke-library&refreshLibrary=true"
+  "$server/Library/VirtualFolders?name=Smoke&collectionType=movies&paths=/media/Movies&refreshLibrary=true"
+user_id=$(jq -er .User.Id /tmp/auth.json)
+api "$server/Library/VirtualFolders" | jq -e 'any(.[]; .Name == "Smoke" and (.Locations | index("/media/Movies")) != null)'
 for attempt in $(seq 1 60); do
-  movie_id=$(api "$server/Items?Recursive=true&IncludeItemTypes=Movie&Fields=Path" | jq -r '.Items[] | select(.Path == "/cache/smoke-library/Playback Check (2026).mp4") | .Id')
+  if [ "$attempt" = 6 ]; then api -X POST "$server/Library/Refresh"; fi
+  movie_id=$(api "$server/Items?UserId=$user_id&Recursive=true&IncludeItemTypes=Movie&Fields=Path" | jq -r '.Items[] | select(.Path == "/media/Movies/Playback Check (2026)/Playback Check (2026).mp4") | .Id')
   if [ -n "$movie_id" ]; then break; fi
   sleep 2
 done
-test -n "$movie_id"
+if [ -z "$movie_id" ]; then
+  api "$server/Items?UserId=$user_id&Recursive=true&Fields=Path" | jq '.Items[] | {Name,Type,Path}'
+  sqlite3 -readonly /data/data/jellyfin.db 'SELECT Name,Type,Path FROM BaseItems WHERE Path LIKE "/media/%";'
+  exit 1
+fi
 echo 'Reading the imported clip through Jellyfin'
 api -o /tmp/served.mp4 "$server/Videos/$movie_id/stream?static=true"
 cmp /tmp/source.mp4 /tmp/served.mp4
