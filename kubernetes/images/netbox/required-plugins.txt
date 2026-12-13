@@ -1,0 +1,5 @@
+# Compatible NetBox 4.7 plugins; the importer is disabled pending upstream support.
+netboxlabs-netbox-custom-objects==1.0.1
+netbox-topology-views==5.0.3
+netbox-plugin-dns==1.7.4
+netbox-lifecycle==1.1.11

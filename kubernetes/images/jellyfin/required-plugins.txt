@@ -1,0 +1,18 @@
+# Jellyfin 12.4 plugin lock. Replace upstream pre-releases explicitly on stable adoption.
+# Format: runtime plugin directory|source zip URL|checksum
+AniDB_13.0.0.0|https://repo.jellyfin.org/files/plugin/anidb/anidb_13.0.0.0.zip|sha256:c4ae61a88ac5bd27f50e2fc309aa1b61a8ec237f4f73a2c89d0d45c1030dfaf3
+DLNA_14.0.0.0|https://repo.jellyfin.org/files/plugin/dlna/dlna_14.0.0.0.zip|sha256:91fe2885ea25f6d9efb5c57e8b8ee55ae7097d261908a5afd14ff3f5eaf57215
+TMDb Box Sets_15.0.0.0|https://repo.jellyfin.org/files/plugin/tmdb-box-sets/tmdb-box-sets_15.0.0.0.zip|sha256:a0a847f3a62f67b745539aa6e2697adfbb0cfbe6a902a30cbaf7462a39eea297
+Trakt_33.0.0.0|https://repo.jellyfin.org/files/plugin/trakt/trakt_33.0.0.0.zip|sha256:24bfc26881041d4827f439c26fb640f5a618380e44dfd30d36d41a44fe5ed846
+Webhook_22.0.0.0|https://repo.jellyfin.org/files/plugin/webhook/webhook_22.0.0.0.zip|sha256:05d2cc60a3c702163bd4cdb87828f23f2597c449a497dd84de05954163631259
+Collection Sections_2.3.11.0|https://github.com/IAmParadox27/jellyfin-plugin-collection-sections/releases/download/2.3.11.0/Release-12.4.0.zip|sha256:3c5d41d0d0dd183333cbcf76ebe217016ef40d7a5160398dae0553c9fa020d09
+Custom Tabs_0.3.3.0|https://github.com/IAmParadox27/jellyfin-plugin-custom-tabs/releases/download/0.3.3.0/Release-12.4.0.zip|sha256:d3907d3a049d758175e7e0148a1aa823444d84ff0809cfe81e052a74db201f3f
+File Transformation_3.0.3.0|https://github.com/IAmParadox27/jellyfin-plugin-file-transformation/releases/download/3.0.3.0/Release-12.4.0.zip|sha256:c608b2ccf802a2cd5fa48632565488a3f0d3ac52cbb51a9ea0c1b8849f8819e9
+Home Screen Sections_3.0.4.0|https://github.com/IAmParadox27/jellyfin-plugin-home-sections/releases/download/3.0.4.0/Release-12.4.0.zip|sha256:4159d80ec83bc36dc9ab018ae805ef7919a5c113b3ee8ad160d9fb8525844ca8
+Media Bar_3.0.2.0|https://github.com/IAmParadox27/jellyfin-plugin-media-bar/releases/download/3.0.2.0/Release-12.4.0.zip|sha256:39a58e2644cc513a6bacb17ab48dea062ab288d4e9d5e460d5429ef5f6bbe79d
+Plugin Pages_3.0.3.0|https://github.com/IAmParadox27/jellyfin-plugin-pages/releases/download/3.0.3.0/Release-12.4.0.zip|sha256:c4d040c4fd6ad74d8d31b64fc76771bb4543bfe9912f3976eeec11a33dc2b7fc
+Jellyfin Enhanced_12.15.0.0|https://github.com/n00bcodr/Jellyfin-Enhanced/releases/download/12.15.0.0/Jellyfin.Plugin.JellyfinEnhanced_12.0.0.zip|sha256:19c8b691557be4b342562069e610756e294bd4648eefe1f25504c3014d90e2fb
+JavaScript Injector_4.1.0.0|https://github.com/n00bcodr/Jellyfin-JavaScript-Injector/releases/download/4.1.0.0/Jellyfin.Plugin.JavaScriptInjector_12.0.0.zip|sha256:099aa99dd9aa7df330ea6aeb9e9e74adb5373f01927bc9f0988493b3cefd18d6
+Merge Versions_12.0.1.0|https://github.com/danieladov/jellyfin-plugin-mergeversions/releases/download/12.0.1/Jellyfin.Plugin.MergeVersions.zip|sha256:57c6ccb6a3926e47d2492b00fc2ee5c41b1871275dc85be281fb4e923041ec89
+IMDb Ratings_1.0.0.24|https://github.com/voc0der/jellyfin-plugin-imdb-ratings/releases/download/1.0.0.24/IMDb_Ratings_1.0.0.24.zip|sha256:8569320b70b47f8c154be852f010d0a1339590d911f2ee749504f33f3f4dfacb
+Shoko_6.1.1.12|https://github.com/ShokoAnime/Shokofin/releases/download/v6.1.1/shoko_6.1.1.0_for_12.y.z.zip|sha256:352c7e8397d45a3548eab31fd0a4c6487c05438b22d755662f78802da6d485d8

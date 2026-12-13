@@ -1,0 +1,35 @@
+---
+name: Jellyfin SQLite Migrator Image
+on:
+  pull_request:
+    paths:
+      - "kubernetes/images/jellyfin-sqlite-migrator/**"
+      - ".github/workflows/jellyfin-sqlite-migrator-image.yml"
+  push:
+    branches: [master]
+    paths:
+      - "kubernetes/images/jellyfin-sqlite-migrator/**"
+      - ".github/workflows/jellyfin-sqlite-migrator-image.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    uses: abhi1693/actions/.github/workflows/docker-build-push.yml@4f96f7f9f779f7d407e50c49e83bfd8a993487a5 # v1.2.0
+    permissions:
+      contents: read
+      packages: write
+    with:
+      enable-cache: false
+      push: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
+      matrix: '[{"runner":"ubuntu-24.04-arm","platform":"linux/arm64"}]'
+      image: ghcr.io/abhi1693/home-lab-images/jellyfin-sqlite-migrator
+      context: kubernetes/images/jellyfin-sqlite-migrator
+      file: kubernetes/images/jellyfin-sqlite-migrator/Dockerfile
+      cache-scope: jellyfin-sqlite-migrator
+      smoke-script: kubernetes/images/jellyfin-sqlite-migrator/smoke.sh
+      tags: |
+        type=sha,format=long,prefix=10.11.8-1-
+      labels: |
+        org.opencontainers.image.source=https://github.com/abhi1693/home-lab-images
+        org.opencontainers.image.title=jellyfin-sqlite-migrator

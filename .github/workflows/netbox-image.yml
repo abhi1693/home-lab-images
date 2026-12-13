@@ -1,0 +1,50 @@
+---
+name: NetBox App Image
+
+on:
+  pull_request:
+    paths:
+      - "kubernetes/images/netbox/**"
+      - ".github/workflows/netbox-image.yml"
+  push:
+    branches:
+      - master
+    paths:
+      - "kubernetes/images/netbox/**"
+      - ".github/workflows/netbox-image.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}-${{ github.actor }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and publish NetBox app image
+    uses: abhi1693/actions/.github/workflows/docker-build-push.yml@4f96f7f9f779f7d407e50c49e83bfd8a993487a5 # v1.2.0
+    permissions:
+      contents: read
+      packages: write
+    with:
+      enable-cache: false
+      push: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
+      scan: true
+      sbom: true
+      scan-ignore-unfixed: false
+      provenance: mode=max
+      digest-artifact-name: netbox-image-result
+      matrix: '[{"runner":"ubuntu-24.04-arm","platform":"linux/arm64"}]'
+      image: ghcr.io/abhi1693/home-lab-images/netbox
+      context: kubernetes/images/netbox
+      file: kubernetes/images/netbox/Dockerfile
+      cache-scope: netbox
+      tags: |
+        type=sha,format=long,prefix=4.7.7-
+      labels: |
+        org.opencontainers.image.source=https://github.com/abhi1693/home-lab-images
+        org.opencontainers.image.title=netbox
+        org.opencontainers.image.description=NetBox 4.7 image with compatible plugins
+        org.opencontainers.image.base.name=ghcr.io/netbox-community/netbox:v4.7.7

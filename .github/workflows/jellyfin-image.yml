@@ -1,0 +1,50 @@
+---
+name: Jellyfin Image
+
+on:
+  pull_request:
+    paths:
+      - "kubernetes/images/jellyfin/**"
+      - ".github/workflows/jellyfin-image.yml"
+  push:
+    branches:
+      - master
+    paths:
+      - "kubernetes/images/jellyfin/**"
+      - ".github/workflows/jellyfin-image.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}-${{ github.actor }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and publish Jellyfin image
+    uses: abhi1693/actions/.github/workflows/docker-build-push.yml@4f96f7f9f779f7d407e50c49e83bfd8a993487a5 # v1.2.0
+    permissions:
+      contents: read
+      packages: write
+    with:
+      enable-cache: false
+      push: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
+      matrix: '[{"runner":"ubuntu-24.04-arm","platform":"linux/arm64"}]'
+      image: ghcr.io/abhi1693/home-lab-images/jellyfin
+      context: kubernetes/images/jellyfin
+      file: kubernetes/images/jellyfin/Dockerfile
+      cache-scope: jellyfin
+      smoke-script: kubernetes/images/jellyfin/smoke.sh
+      app-version: "12.4.0"
+      build-args: |
+        RUNTIME_IMAGE=ubuntu:26.04@sha256:6a06111c3b0a8600feadb270aec771dc239bf407b25625f93f44ab00e11f4d3c
+        JELLYFIN_IMAGE=jellyfin/jellyfin:12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771
+      tags: |
+        type=sha,format=long,prefix=12.4-sqlite-3-
+      labels: |
+        org.opencontainers.image.source=https://github.com/abhi1693/home-lab-images
+        org.opencontainers.image.title=jellyfin
+        org.opencontainers.image.description=ARM64 Jellyfin with native SQLite and pinned upstream plugins
+        org.opencontainers.image.base.name=ubuntu:26.04
