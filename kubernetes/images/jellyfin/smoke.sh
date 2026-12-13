@@ -20,8 +20,8 @@ set -euo pipefail
 expected=$1
 test "$(id -u)" = 568
 test ! -d /opt/jellyfin/plugins/PostgreSQL
-/opt/dotnet/dotnet --list-runtimes | grep -F "Microsoft.AspNetCore.App 10.0.15 ["
-/opt/dotnet/dotnet --list-runtimes | grep -F "Microsoft.NETCore.App 10.0.15 ["
+/opt/dotnet/dotnet --list-runtimes | grep -F "Microsoft.AspNetCore.App 10.0.16 ["
+/opt/dotnet/dotnet --list-runtimes | grep -F "Microsoft.NETCore.App 10.0.16 ["
 for attempt in $(seq 1 90); do
   if curl -fsS --max-time 3 http://127.0.0.1:8096/System/Info/Public > /tmp/info.json \
     && jq -e --arg version "$expected" '.Version == $version and .StartupWizardCompleted == false' /tmp/info.json >/dev/null; then break; fi

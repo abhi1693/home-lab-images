@@ -42,11 +42,11 @@ RUN set -eux; \
     mkdir -p /opt/server /opt/dotnet; \
     tar -xzf /tmp/server.tar.gz -C /opt/server --strip-components=1; \
     case "$TARGETARCH" in \
-      arm64) rid=arm64; runtime_hash=1d82a6822871c0e750d2d3d3b9b27657d24a2083eb999c2f78b39b0cd10862178cb2c6d21f941579cd521baf5738a78d3378e5754c5895a93d7546135eb40ec6 ;; \
-      amd64) rid=x64; runtime_hash=704751c6d671b720935a18849e8f10cdb6938549e9cf25493050ebc838a95eb5cb1caa9936d2edae3b85c5975778ed926e9b736e3a2582d861411babba3229c3 ;; \
+      arm64) rid=arm64; runtime_hash=8f7b6d3350e9c7387fa55dc8deb19c8a797462714d38343f016ef6c388cc78c38bc9fc5dfa5e317f2098dcd968a43dd1792dfdcdf25d29bd1587e6b1fbd3d0f6 ;; \
+      amd64) rid=x64; runtime_hash=83b3fb5c730d118e3dfc23b3ec3bc52b3340bf793a73ed16c1e4d15fc8baf85ebe4b4d52f5ca2dc542dda67a55c060bc8911204ba2f3217d4b644b966cf1aa72 ;; \
       *) exit 1 ;; \
     esac; \
-    curl -fsSL --retry 3 "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.15/aspnetcore-runtime-10.0.15-linux-${rid}.tar.gz" -o /tmp/runtime.tar.gz; \
+    curl -fsSL --retry 3 "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.16/aspnetcore-runtime-10.0.16-linux-${rid}.tar.gz" -o /tmp/runtime.tar.gz; \
     echo "${runtime_hash}  /tmp/runtime.tar.gz" | sha512sum -c -; \
     tar -xzf /tmp/runtime.tar.gz -C /opt/dotnet; \
     rm /tmp/server.tar.gz /tmp/runtime.tar.gz
