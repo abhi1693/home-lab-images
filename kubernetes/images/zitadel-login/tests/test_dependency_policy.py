@@ -71,13 +71,13 @@ class DependencyPolicyTest(unittest.TestCase):
 
     def test_lock_override_drift_is_rejected(self):
         workspace, lockfile = fixture()
-        self.assertTrue(self.check(workspace, lockfile.replace("'dompurify': 3.4.17", "'dompurify': 3.4.16")))
+        self.assertTrue(self.check(workspace, lockfile.replace("'dompurify': 3.5.0", "'dompurify': 3.4.16")))
 
     def test_missing_or_empty_blocks_and_duplicate_keys_are_rejected(self):
         workspace, lockfile = fixture()
         for changed in ("", "lockfileVersion: '9.0'\n", lockfile.replace("packages:", "other:"),
-                        lockfile.replace("snapshots:\n", "snapshots:\n  'dompurify@3.4.17':\n"),
-                        lockfile.replace("'dompurify': 3.4.17", "'dompurify': 3.4.17\n  'dompurify': 3.4.17")):
+                        lockfile.replace("snapshots:\n", "snapshots:\n  'dompurify@3.5.0':\n"),
+                        lockfile.replace("'dompurify': 3.5.0", "'dompurify': 3.5.0\n  'dompurify': 3.5.0")):
             with self.subTest(changed=changed[:80]):
                 self.assertTrue(self.check(workspace, changed))
 

@@ -8,6 +8,7 @@ RUN npm install --global pnpm@10.30.3
 COPY patch-register.py /tmp/patch-register.py
 COPY retry-not-found.ts retry-not-found.test.ts apps/login/src/lib/server/
 RUN python3 /tmp/patch-register.py
+RUN --mount=type=bind,target=/inputs python3 /inputs/check-manifests.py /src
 ENV NX_DAEMON=false NX_NO_CLOUD=true NEXT_TELEMETRY_DISABLED=1
 COPY pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY check-dependency-policy.py dependency-policy.json /tmp/
