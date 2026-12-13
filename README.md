@@ -27,6 +27,7 @@ The dependency-only package manifests describe all eight importers from the
 [upstream workspace](https://github.com/zitadel/zitadel/tree/8afa5dd37a8e723efb9eace8d09fd5c1cccef694)
 after the Login fixture patch. They let Dependabot read the pnpm lockfile
 without executing upstream scripts. The Docker build compares them with the
-patched source before installing it. Keep the manifests, workspace overrides,
+patched source before installing it. The direct Next.js and glob pins must
+match the workspace overrides and are applied to the upstream manifests. Keep the manifests, workspace overrides,
 lockfile and dependency floors consistent. Use pnpm 10.30.3 with
 `install --lockfile-only --ignore-scripts` in the Login directory for updates.
