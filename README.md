@@ -41,6 +41,9 @@ release lines for tools that require their original APIs. Other callers use
 glob 14.0.9 and minimatch 11.0.31. The regression suite checks both lockfile
 sections for the reviewed release lines, including semver 5, 6 and 7.
 
-Keep the build workspace on tar 8.1.4 or later for
-[GHSA-q6pp-gp3x-fc7h](https://github.com/advisories/GHSA-q6pp-gp3x-fc7h).
+The build workspace pins tar 8.2.3 for node-gyp and pacote. In addition to
+[GHSA-q6pp-gp3x-fc7h](https://github.com/advisories/GHSA-q6pp-gp3x-fc7h),
+the release includes the fixes for
+[GHSA-qxp6-2fh7-hvwj](https://github.com/advisories/GHSA-qxp6-2fh7-hvwj)
+and [GHSA-2h56-6pjq-xv8m](https://github.com/advisories/GHSA-2h56-6pjq-xv8m).
 Check the build lockfile and the standalone runtime SBOM separately.
