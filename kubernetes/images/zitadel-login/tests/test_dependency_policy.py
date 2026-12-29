@@ -30,6 +30,26 @@ class DependencyPolicyTest(unittest.TestCase):
     def test_actual_workspace_and_lockfile_pass(self):
         self.assertEqual(self.check((ROOT / "pnpm-workspace.yaml").read_text(), (ROOT / "pnpm-lock.yaml").read_text()), [])
 
+    def test_scoped_overrides_preserve_only_reviewed_release_lines(self):
+        # Old tools consume the callback API in glob 7 and minimatch 3/5.
+        # Do not force those callers onto the current major version.
+        allowed = {
+            "glob": {7: "7.2.3", 14: "14.0.6"},
+            "minimatch": {3: "3.1.5", 5: "5.1.9", 11: "11.0.8"},
+            "semver": {5: "5.7.3", 6: "6.3.2", 7: "7.8.6"},
+        }
+        lockfile = (ROOT / "pnpm-lock.yaml").read_text()
+        for section in ("packages", "snapshots"):
+            keys = GUARD.package_keys(lockfile, section)
+            for package, floors in allowed.items():
+                with self.subTest(section=section, package=package):
+                    versions = [GUARD.version(key.split("@", 1)[1].split("(", 1)[0])
+                                for key in keys if key.startswith(package + "@")]
+                    self.assertTrue(versions)
+                    for version in versions:
+                        self.assertIn(version[0], floors)
+                        self.assertGreaterEqual(version, GUARD.version(floors[version[0]]))
+
     def test_all_reviewed_patch_floors_pass(self):
         self.assertEqual(self.check(*fixture()), [])
 
