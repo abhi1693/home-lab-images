@@ -35,7 +35,7 @@ class DependencyPolicyTest(unittest.TestCase):
         # Do not force those callers onto the current major version.
         allowed = {
             "glob": {7: "7.2.3", 14: "14.0.6"},
-            "minimatch": {3: "3.1.5", 5: "5.1.9", 11: "11.0.8"},
+            "minimatch": {3: "3.1.5", 5: "5.1.9", 11: "11.0.31"},
             "semver": {5: "5.7.3", 6: "6.3.2", 7: "7.8.6"},
         }
         lockfile = (ROOT / "pnpm-lock.yaml").read_text()

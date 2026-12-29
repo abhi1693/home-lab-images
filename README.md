@@ -34,5 +34,5 @@ lockfile and dependency floors consistent. Use pnpm 10.30.3 with
 
 Login uses Node.js 26.15.1 in both stages. Keep the older glob and minimatch
 release lines for tools that require their original APIs. Other callers use
-glob 14.0.6 and minimatch 11.0.8. The regression suite checks both lockfile
+glob 14.0.6 and minimatch 11.0.31. The regression suite checks both lockfile
 sections for the reviewed release lines, including semver 5, 6 and 7.
