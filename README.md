@@ -31,3 +31,8 @@ patched source before installing it. The direct Next.js and glob pins must
 match the workspace overrides and are applied to the upstream manifests. Keep the manifests, workspace overrides,
 lockfile and dependency floors consistent. Use pnpm 10.30.3 with
 `install --lockfile-only --ignore-scripts` in the Login directory for updates.
+
+Login uses Node.js 26.15.1 in both stages. Keep the older glob and minimatch
+release lines for tools that require their original APIs. Other callers use
+glob 14.0.6 and minimatch 11.0.8. The regression suite checks both lockfile
+sections for the reviewed release lines, including semver 5, 6 and 7.
