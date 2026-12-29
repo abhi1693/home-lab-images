@@ -22,11 +22,11 @@ for project in projects:
     actual = json.loads((root / path).read_text())
     # Expose the effective direct pins to scanners that ignore workspace overrides.
     if project in ("apps/docs", "apps/login"):
-        if expected["dependencies"]["next"] != "16.3.6":
+        if expected["dependencies"]["next"] != "16.4.6":
             sys.exit(f"{path} upstream Next.js pin changed")
         expected["dependencies"]["next"] = effective_pin("next", actual["dependencies"]["next"])
     if project == "apps/docs":
-        if expected["devDependencies"]["glob"] != "^13.0.6":
+        if expected["devDependencies"]["glob"] != "^14.0.6":
             sys.exit(f"{path} upstream glob range changed")
         expected["devDependencies"]["glob"] = effective_pin("glob@>=9 <15", actual["devDependencies"]["glob"])
     for key in ("name", "dependencies", "devDependencies", "optionalDependencies", "peerDependencies"):

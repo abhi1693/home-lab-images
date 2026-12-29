@@ -1,5 +1,5 @@
 FROM node:26.15.1-bookworm@sha256:46b1474ea201f33d5e7e48161021d9951de265d886ec0e638ebfb430ac3e84be AS build
-ARG ZITADEL_REF=8afa5dd37a8e723efb9eace8d09fd5c1cccef694
+ARG ZITADEL_REF=b1aad4be89f27701400946460578f998db486d6e
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN apt-get update && apt-get install -y --no-install-recommends python3 ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
@@ -15,7 +15,7 @@ COPY check-dependency-policy.py dependency-policy.json /tmp/
 RUN python3 /tmp/check-dependency-policy.py --workspace /src/pnpm-workspace.yaml --lockfile /src/pnpm-lock.yaml --policy /tmp/dependency-policy.json
 RUN pnpm install --frozen-lockfile
 RUN pnpm nx run @zitadel/login:build
-RUN cd apps/login && pnpm exec vitest run src/lib/server/retry-not-found.test.ts
+RUN cd apps/login && pnpm exec vitest run src/lib/server/retry-not-found.test.ts src/lib/actions/register-idp-flow.test.ts src/lib/actions/register.test.ts
 
 FROM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
 WORKDIR /app

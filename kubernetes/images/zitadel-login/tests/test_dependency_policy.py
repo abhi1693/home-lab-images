@@ -30,6 +30,13 @@ class DependencyPolicyTest(unittest.TestCase):
     def test_actual_workspace_and_lockfile_pass(self):
         self.assertEqual(self.check((ROOT / "pnpm-workspace.yaml").read_text(), (ROOT / "pnpm-lock.yaml").read_text()), [])
 
+    def test_removed_selector_parser_stays_absent_until_review(self):
+        lockfile = (ROOT / "pnpm-lock.yaml").read_text()
+        for section in ("packages", "snapshots"):
+            keys = GUARD.package_keys(lockfile, section)
+            self.assertFalse(any(key.startswith("postcss-selector-parser@") for key in keys),
+                             "Restore the reviewed parser floor before reintroducing this dependency")
+
     def test_scoped_overrides_preserve_only_reviewed_release_lines(self):
         # Old tools consume the callback API in glob 7 and minimatch 3/5.
         # Do not force those callers onto the current major version.
