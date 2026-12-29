@@ -63,9 +63,9 @@ jobs:
       smoke-script: kubernetes/images/zitadel-login/runtime-smoke.sh
       digest-artifact-name: zitadel-login-image-result
       tags: |
-        type=sha,format=long,prefix=v4.20.0-idp-retry2-
+        type=sha,format=long,prefix=v4.23.2-idp-retry2-
       labels: |
         org.opencontainers.image.source=https://github.com/abhi1693/home-lab-images
         org.opencontainers.image.title=zitadel-login
         org.opencontainers.image.description=Zitadel Login with bounded session retries after identity-provider registration
-        org.opencontainers.image.base.name=ghcr.io/zitadel/zitadel-login:v4.20.0
+        org.opencontainers.image.base.name=ghcr.io/zitadel/zitadel-login:v4.23.2

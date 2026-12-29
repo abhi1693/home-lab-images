@@ -1,6 +1,5 @@
 {
   "name": "@zitadel/proto",
-  "private": true,
   "dependencies": {
     "@bufbuild/protobuf": "^2.12.0"
   },

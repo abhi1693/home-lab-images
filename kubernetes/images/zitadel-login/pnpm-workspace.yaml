@@ -7,9 +7,9 @@ packages:
 exclude:
 - benchmark
 overrides:
-  next: 16.4.5
-  '@grpc/grpc-js': 1.14.5
-  '@opentelemetry/propagator-jaeger': 2.9.0
+  next: 16.4.6
+  '@grpc/grpc-js': 1.14.6
+  '@opentelemetry/propagator-jaeger': 2.12.1
   ip-address: 10.7.4
   pacote: 21.5.1
   sharp: 0.35.5
@@ -25,21 +25,21 @@ overrides:
   minimatch@<3.1.4: ^3.1.4
   unhead@<2.1.11: ^2.1.11
   yaml@>=2.0.0 <2.8.3: ^2.8.3
-  follow-redirects: 1.16.2
+  follow-redirects: 1.16.3
   protobufjs@>=7 <8: 7.6.6
-  systeminformation: 5.33.16
+  systeminformation: 5.33.18
   tmp@<0.2.6: ^0.2.6
   esbuild@>=0.27.3 <0.28.1: ^0.28.1
   postcss@<8.5.23: ^8.5.23
   uuid@<11.1.1: ^11.1.1
   '@opentelemetry/core@<2.8.0': ^2.8.0
   '@opentelemetry/propagator-jaeger@<2.9.0': ^2.9.0
-  nx: 22.7.10
+  nx: 24.1.1
   piscina: 5.3.2
-  shell-quote: 1.11.0
-  joi: 18.3.1
-  smol-toml: 1.9.0
-  source-map-js: 1.2.2
+  shell-quote: 1.12.0
+  joi: 18.3.2
+  smol-toml: 1.9.1
+  source-map-js: 1.2.4
   brace-expansion@>=1 <2: 1.1.21
   brace-expansion@>=2 <3: 2.1.7
   brace-expansion@>=4 <6: 5.0.12
@@ -53,20 +53,17 @@ overrides:
   '@vitest/spy': 4.1.12
   '@vitest/utils': 4.1.12
   axios: 1.22.0
-  '@faker-js/faker': 10.5.0
-  postcss-selector-parser: 7.1.8
-  '@opentelemetry/instrumentation-cassandra-driver': 0.66.0
-  '@opentelemetry/instrumentation-knex': 0.65.0
-  '@opentelemetry/instrumentation-mongoose': 0.67.0
-  '@opentelemetry/instrumentation-mysql': 0.67.0
-  '@opentelemetry/instrumentation-mysql2': 0.67.0
-  '@opentelemetry/instrumentation-oracledb': 0.46.0
-  '@opentelemetry/instrumentation-pg': 0.73.0
-  '@opentelemetry/instrumentation-tedious': 0.40.0
-  dompurify: 3.5.0
+  '@faker-js/faker': 10.6.0
+  '@opentelemetry/instrumentation-cassandra-driver': 0.68.0
+  '@opentelemetry/instrumentation-knex': 0.67.0
+  '@opentelemetry/instrumentation-mongoose': 0.69.0
+  '@opentelemetry/instrumentation-mysql': 0.69.1
+  '@opentelemetry/instrumentation-mysql2': 0.69.0
+  '@opentelemetry/instrumentation-oracledb': 0.48.0
+  '@opentelemetry/instrumentation-pg': 0.76.0
+  '@opentelemetry/instrumentation-tedious': 0.42.0
+  dompurify: 3.5.1
   moment: 2.31.0
-  '@vue/server-renderer': 3.5.42
-  vue: 3.5.42
   '@angular/animations': 21.2.25
   '@angular/common': 21.2.25
   '@angular/compiler-cli': 21.2.25
@@ -80,26 +77,25 @@ overrides:
   '@angular/service-worker': 21.2.25
   undici@>=7 <8: 7.30.1
   fast-uri: 3.1.9
-  qs: 6.16.1
+  qs: 6.17.1
   engine.io: 6.6.13
   hono: 4.13.26
   proxy-addr: 2.0.8
-  '@modelcontextprotocol/sdk': 1.32.0
-  '@ai-sdk/provider-utils': 4.0.33
+  '@modelcontextprotocol/sdk': 1.32.1
   http-cache-semantics: 4.3.0
-  zod: 4.6.6
+  zod: 4.6.7
   body-parser@>=1 <2: 1.20.9
   body-parser@>=2 <3: 2.4.0
-  '@hono/node-server': 2.1.6
-  cross-spawn@>=7 <8: 7.1.1
-  glob@>=9 <15: 14.0.6
-  terser@>=5 <6: 5.51.3
-  ws@>=8 <9: 8.23.0
+  '@hono/node-server': 2.1.11
+  cross-spawn@>=7 <8: 7.1.2
+  glob@>=9 <15: 14.0.9
+  terser@>=5 <6: 5.51.4
+  ws@>=8 <9: 8.23.1
   vite: 7.3.8
   css-what: 8.1.0
   domutils: 4.1.0
   parse5: 8.1.1
-  '@opentelemetry/instrumentation-http': 0.222.0
+  '@opentelemetry/instrumentation-http': 0.223.2
   minimatch@>=7 <12: 11.0.31
   semver@>=5 <6: 5.7.3
   semver@>=6 <7: 6.3.2

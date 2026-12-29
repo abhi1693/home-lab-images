@@ -24,7 +24,7 @@ python3 -m unittest discover -s kubernetes/images/jellyfin-sqlite-migrator
 ## ZITADEL dependency checks
 
 The dependency-only package manifests describe all eight importers from the
-[upstream workspace](https://github.com/zitadel/zitadel/tree/8afa5dd37a8e723efb9eace8d09fd5c1cccef694)
+[upstream workspace](https://github.com/zitadel/zitadel/tree/b1aad4be89f27701400946460578f998db486d6e)
 after the Login fixture patch. They let Dependabot read the pnpm lockfile
 without executing upstream scripts. The Docker build compares them with the
 patched source before installing it. The direct Next.js and glob pins must
@@ -32,7 +32,11 @@ match the workspace overrides and are applied to the upstream manifests. Keep th
 lockfile and dependency floors consistent. Use pnpm 10.30.3 with
 `install --lockfile-only --ignore-scripts` in the Login directory for updates.
 
-Login uses Node.js 26.15.1 in both stages. Keep the older glob and minimatch
+Login builds v4.23.2 with Node.js 26.15.1 and Next.js 16.4.6. Keep
+the upstream server action allowlist check in the production build. The
+registration patch wraps only session creation after successful linking
+in `src/lib/actions/register.ts`. Run the IDP flow and registration tests
+alongside the retry regressions. Keep the older glob and minimatch
 release lines for tools that require their original APIs. Other callers use
-glob 14.0.6 and minimatch 11.0.31. The regression suite checks both lockfile
+glob 14.0.9 and minimatch 11.0.31. The regression suite checks both lockfile
 sections for the reviewed release lines, including semver 5, 6 and 7.

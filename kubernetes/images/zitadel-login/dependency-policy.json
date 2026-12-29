@@ -20,7 +20,6 @@
     "axios": "1.22.0",
     "hono": "4.13.26",
     "tar": "8.0.2",
-    "postcss-selector-parser": "7.1.8",
     "vite": "7.3.8",
     "css-what": "8.1.0",
     "domutils": "4.1.0",
