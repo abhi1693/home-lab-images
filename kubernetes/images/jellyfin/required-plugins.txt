@@ -11,8 +11,8 @@ File Transformation_3.0.3.0|https://github.com/IAmParadox27/jellyfin-plugin-file
 Home Screen Sections_3.0.4.0|https://github.com/IAmParadox27/jellyfin-plugin-home-sections/releases/download/3.0.4.0/Release-12.4.0.zip|sha256:4159d80ec83bc36dc9ab018ae805ef7919a5c113b3ee8ad160d9fb8525844ca8
 Media Bar_3.0.2.0|https://github.com/IAmParadox27/jellyfin-plugin-media-bar/releases/download/3.0.2.0/Release-12.4.0.zip|sha256:39a58e2644cc513a6bacb17ab48dea062ab288d4e9d5e460d5429ef5f6bbe79d
 Plugin Pages_3.0.3.0|https://github.com/IAmParadox27/jellyfin-plugin-pages/releases/download/3.0.3.0/Release-12.4.0.zip|sha256:c4d040c4fd6ad74d8d31b64fc76771bb4543bfe9912f3976eeec11a33dc2b7fc
-Jellyfin Enhanced_12.15.0.0|https://github.com/n00bcodr/Jellyfin-Enhanced/releases/download/12.15.0.0/Jellyfin.Plugin.JellyfinEnhanced_12.0.0.zip|sha256:19c8b691557be4b342562069e610756e294bd4648eefe1f25504c3014d90e2fb
-JavaScript Injector_4.1.0.0|https://github.com/n00bcodr/Jellyfin-JavaScript-Injector/releases/download/4.1.0.0/Jellyfin.Plugin.JavaScriptInjector_12.0.0.zip|sha256:099aa99dd9aa7df330ea6aeb9e9e74adb5373f01927bc9f0988493b3cefd18d6
+Jellyfin Enhanced_12.20.0.0|https://github.com/n00bcodr/Jellyfin-Enhanced/releases/download/12.20.0.0/Jellyfin.Plugin.JellyfinEnhanced_12.0.0.zip|sha256:6ed96ed0b266c62575167d09d642cc7489f28c061c2d95c359be0f69cd818153
+JavaScript Injector_4.2.0.0|https://github.com/n00bcodr/Jellyfin-JavaScript-Injector/releases/download/4.2.0.0/Jellyfin.Plugin.JavaScriptInjector_12.0.0.zip|sha256:00413e05e6d3914b675ac615505ebe6cb1c3c4247cb9d12cf875770cbcbec5b6
 Merge Versions_12.0.1.0|https://github.com/danieladov/jellyfin-plugin-mergeversions/releases/download/12.0.1/Jellyfin.Plugin.MergeVersions.zip|sha256:57c6ccb6a3926e47d2492b00fc2ee5c41b1871275dc85be281fb4e923041ec89
-IMDb Ratings_1.0.0.24|https://github.com/voc0der/jellyfin-plugin-imdb-ratings/releases/download/1.0.0.24/IMDb_Ratings_1.0.0.24.zip|sha256:8569320b70b47f8c154be852f010d0a1339590d911f2ee749504f33f3f4dfacb
+IMDb Ratings_1.0.0.25|https://github.com/voc0der/jellyfin-plugin-imdb-ratings/releases/download/1.0.0.25/IMDb_Ratings_1.0.0.25.zip|sha256:265d491f912549da9f5c4dbb2253f64d2d59ae147e2816588c5b8e0dce430662
 Shoko_6.1.1.12|https://github.com/ShokoAnime/Shokofin/releases/download/v6.1.1/shoko_6.1.1.0_for_12.y.z.zip|sha256:352c7e8397d45a3548eab31fd0a4c6487c05438b22d755662f78802da6d485d8

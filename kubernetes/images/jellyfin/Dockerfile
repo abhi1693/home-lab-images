@@ -22,7 +22,11 @@ RUN set -eux; \
       esac; \
       rm -rf "/opt/jellyfin/plugins/${plugin_dir}"; \
       mkdir -p "/opt/jellyfin/plugins/${plugin_dir}"; \
-      unzip -q "${archive}" -d "/opt/jellyfin/plugins/${plugin_dir}"; \
+      case "$plugin_dir" in \
+        "IMDb Ratings_"*) \
+          unzip -qj "$archive" '*/Jellyfin.Plugin.ImdbRatings.dll' -d "/opt/jellyfin/plugins/$plugin_dir" ;; \
+        *) unzip -q "$archive" -d "/opt/jellyfin/plugins/$plugin_dir" ;; \
+      esac; \
       rm -f "${archive}"; \
     done < /tmp/required-plugins.txt; \
     jq -r 'keys[]' /tmp/required-plugin-metadata.json \
@@ -69,6 +73,10 @@ RUN set -eux; \
     curl -fsSL "https://repo.jellyfin.org/ubuntu/pool/main/j/jellyfin-ffmpeg/jellyfin-ffmpeg8_8.1.3-1-resolute_${TARGETARCH}.deb" -o /tmp/jellyfin-ffmpeg.deb; \
     echo "${ffmpeg_sha}  /tmp/jellyfin-ffmpeg.deb" | sha256sum -c -; \
     apt-get install -y --no-install-recommends /tmp/jellyfin-ffmpeg.deb; \
+    if [ -e /usr/bin/pebble ]; then \
+      if dpkg-query -S /usr/bin/pebble; then echo "Review the new Pebble package before removal" >&2; exit 1; fi; \
+      rm /usr/bin/pebble; \
+    fi; \
     rm /tmp/jellyfin-ffmpeg.deb; \
     rm -rf /opt/jellyfin/plugins; \
     mkdir -p /opt/jellyfin/plugins; \

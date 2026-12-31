@@ -20,6 +20,7 @@ set -euo pipefail
 expected=$1
 test "$(id -u)" = 568
 test ! -d /opt/jellyfin/plugins/PostgreSQL
+test ! -e /usr/bin/pebble
 /opt/dotnet/dotnet --list-runtimes | grep -F "Microsoft.AspNetCore.App 10.0.16 ["
 /opt/dotnet/dotnet --list-runtimes | grep -F "Microsoft.NETCore.App 10.0.16 ["
 for attempt in $(seq 1 90); do
