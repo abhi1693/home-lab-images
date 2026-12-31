@@ -28,7 +28,7 @@ for project in projects:
     if project == "apps/docs":
         if expected["devDependencies"]["glob"] != "^14.0.6":
             sys.exit(f"{path} upstream glob range changed")
-        expected["devDependencies"]["glob"] = effective_pin("glob@>=9 <15", actual["devDependencies"]["glob"])
+        expected["devDependencies"]["glob"] = effective_pin("glob@>=9 <16", actual["devDependencies"]["glob"])
     for key in ("name", "dependencies", "devDependencies", "optionalDependencies", "peerDependencies"):
         if actual.get(key) != expected.get(key):
             sys.exit(f"{path} {key} differs from patched upstream")

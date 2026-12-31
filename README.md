@@ -32,14 +32,15 @@ match the workspace overrides and are applied to the upstream manifests. Keep th
 lockfile and dependency floors consistent. Use pnpm 10.30.3 with
 `install --lockfile-only --ignore-scripts` in the Login directory for updates.
 
-Login builds v4.23.2 with Node.js 26.15.1 and Next.js 16.4.6. Keep
+Login builds v4.23.2 with Node.js 26.15.1 and Next.js 16.5.3. Keep
 the upstream server action allowlist check in the production build. The
 registration patch wraps only session creation after successful linking
 in `src/lib/actions/register.ts`. Run the IDP flow and registration tests
 alongside the retry regressions. Keep the older glob and minimatch
 release lines for tools that require their original APIs. Other callers use
-glob 14.0.9 and minimatch 11.0.31. The regression suite checks both lockfile
-sections for the reviewed release lines, including semver 5, 6 and 7.
+glob 15.0.20 and minimatch 11.0.31. The regression suite checks both lockfile
+sections for js-yaml 3.15.3 and 4.3.3, plus semver 5, 6 and 7.
+The policy also checks ws, ua-parser-js and @isaacs/nonrecursive-glob-match.
 
 The build workspace pins tar 8.2.3 for node-gyp and pacote. In addition to
 [GHSA-q6pp-gp3x-fc7h](https://github.com/advisories/GHSA-q6pp-gp3x-fc7h),

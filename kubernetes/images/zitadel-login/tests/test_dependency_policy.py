@@ -41,7 +41,8 @@ class DependencyPolicyTest(unittest.TestCase):
         # Old tools consume the callback API in glob 7 and minimatch 3/5.
         # Do not force those callers onto the current major version.
         allowed = {
-            "glob": {7: "7.2.3", 14: "14.0.6"},
+            "js-yaml": {3: "3.15.3", 4: "4.3.3"},
+            "glob": {7: "7.2.3", 15: "15.0.14"},
             "minimatch": {3: "3.1.5", 5: "5.1.9", 11: "11.0.31"},
             "semver": {5: "5.7.3", 6: "6.3.2", 7: "7.8.6"},
         }
@@ -76,7 +77,9 @@ class DependencyPolicyTest(unittest.TestCase):
     def test_known_affected_versions_remain_rejected_if_policy_is_edited(self):
         affected = {"dompurify": "3.4.16", "ip-address": "10.7.3",
                     "@modelcontextprotocol/sdk": "1.31.0", "follow-redirects": "1.16.1",
-                    "@vitest/mocker": "4.1.11", "@hono/node-server": "2.1.5"}
+                    "@vitest/mocker": "4.1.11", "@hono/node-server": "2.1.5",
+                    "ws": "8.23.3", "@isaacs/nonrecursive-glob-match": "1.1.10",
+                    "ua-parser-js": "0.7.41"}
         for package, value in affected.items():
             versions = copy.deepcopy(POLICY["minimumVersions"]);versions[package] = value
             with self.subTest(package=package):
