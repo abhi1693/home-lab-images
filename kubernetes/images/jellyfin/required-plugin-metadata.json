@@ -158,7 +158,7 @@
     "imagePath": "",
     "assemblies": []
   },
-  "Jellyfin Enhanced_12.15.0.0": {
+  "Jellyfin Enhanced_12.20.0.0": {
     "category": "General",
     "description": "Jellyfin Enhanced and Jellyfin Elsewhere features for Jellyfin.",
     "guid": "f69e946a-4b3c-4e9a-8f0a-8d7c1b2c4d9b",
@@ -166,14 +166,14 @@
     "overview": "Jellyfin Enhanced and Jellyfin Elsewhere for a better Jellyfin experience.",
     "owner": "n00bcodr",
     "targetAbi": "12.0.0.0",
-    "timestamp": "2026-11-07T22:49:53Z",
-    "version": "12.15.0.0",
+    "timestamp": "2026-12-26T12:12:31Z",
+    "version": "12.20.0.0",
     "status": "Active",
     "autoUpdate": false,
     "imagePath": "",
     "assemblies": []
   },
-  "JavaScript Injector_4.1.0.0": {
+  "JavaScript Injector_4.2.0.0": {
     "category": "General",
     "description": "Injects custom JavaScript into the Jellyfin web UI.",
     "guid": "f5a34f7b-2e8a-4e6a-a722-3a216a81b374",
@@ -181,8 +181,8 @@
     "overview": "Inject custom JavaScript into the Jellyfin web UI.",
     "owner": "n00bcodr",
     "targetAbi": "12.0.0.0",
-    "timestamp": "2026-03-28T13:40:37.0000000Z",
-    "version": "4.1.0.0",
+    "timestamp": "2026-12-06T05:51:03Z",
+    "version": "4.2.0.0",
     "status": "Active",
     "autoUpdate": false,
     "imagePath": "",
@@ -203,7 +203,7 @@
     "imagePath": "",
     "assemblies": []
   },
-  "IMDb Ratings_1.0.0.24": {
+  "IMDb Ratings_1.0.0.25": {
     "category": "Metadata",
     "description": "Updates Jellyfin community ratings from IMDb rating data.",
     "guid": "f5a3c7e1-9b2d-4f6a-8e0c-1d3b5a7c9e2f",
@@ -211,8 +211,8 @@
     "overview": "Scheduled task that keeps Jellyfin community ratings in sync with IMDb.",
     "owner": "voc0der",
     "targetAbi": "12.0.0.0",
-    "timestamp": "2026-04-08T12:15:13.0000000Z",
-    "version": "1.0.0.24",
+    "timestamp": "2026-12-15T12:48:52Z",
+    "version": "1.0.0.25",
     "status": "Active",
     "autoUpdate": false,
     "imagePath": "",

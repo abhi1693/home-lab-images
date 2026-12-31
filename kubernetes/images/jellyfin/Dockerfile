@@ -22,7 +22,11 @@ RUN set -eux; \
       esac; \
       rm -rf "/opt/jellyfin/plugins/${plugin_dir}"; \
       mkdir -p "/opt/jellyfin/plugins/${plugin_dir}"; \
-      unzip -q "${archive}" -d "/opt/jellyfin/plugins/${plugin_dir}"; \
+      case "$plugin_dir" in \
+        "IMDb Ratings_"*) \
+          unzip -qj "$archive" '*/Jellyfin.Plugin.ImdbRatings.dll' -d "/opt/jellyfin/plugins/$plugin_dir" ;; \
+        *) unzip -q "$archive" -d "/opt/jellyfin/plugins/$plugin_dir" ;; \
+      esac; \
       rm -f "${archive}"; \
     done < /tmp/required-plugins.txt; \
     jq -r 'keys[]' /tmp/required-plugin-metadata.json \
