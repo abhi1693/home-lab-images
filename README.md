@@ -14,7 +14,10 @@ Jellyfin 12.4 loads 16 pinned plugins, including Jellyfin Enhanced 12.20.0.0,
 JavaScript Injector 4.2.0.0 and IMDb Ratings 1.0.0.25. The IMDb Ratings archive
 contains its own nested metadata. Extract just the assembly into the plugin
 directory and use the verified metadata from the lock, as for the other plugins.
-The native smoke test requires the exact versions and active status.
+The native smoke test requires the exact versions and active status. Jellyfin
+runs via its own entrypoint. The runtime omits the unused, unpackaged Pebble
+binary from the Ubuntu base. Review the build if that binary gains a package
+owner.
 
 ## Local checks
 
